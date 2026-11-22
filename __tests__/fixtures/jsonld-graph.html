@@ -1,0 +1,26 @@
+<!-- Product imbriqué dans un @graph, offres en tableau avec priceSpecification, image en objet,
+     et un premier bloc JSON-LD invalide qui doit être ignoré. -->
+<html>
+<head>
+  <title>Casque audio | Boutique</title>
+  <script type="application/ld+json">{ ceci n'est pas du JSON }</script>
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "name": "Page casque" },
+      {
+        "@type": ["Product", "Thing"],
+        "name": "Casque Bluetooth X200",
+        "image": { "@type": "ImageObject", "url": "https://cdn.example.com/x200.png" },
+        "offers": [
+          { "@type": "Offer", "availability": "OutOfStock" },
+          { "@type": "Offer", "priceSpecification": { "price": 149, "priceCurrency": "eur" } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body></body>
+</html>
