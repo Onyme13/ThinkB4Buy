@@ -88,6 +88,11 @@ describe('normalizeItem', () => {
     });
   });
 
+  it('garde la date de fin d’une vente flash si elle est valide', () => {
+    expect(normalizeItem(item({ flashSaleEndsAt: 9_000 }))?.flashSaleEndsAt).toBe(9_000);
+    expect(normalizeItem(item({ flashSaleEndsAt: 'demain' }))?.flashSaleEndsAt).toBeUndefined();
+  });
+
   it('écarte ce qui est inutilisable', () => {
     expect(normalizeItem(null)).toBeNull();
     expect(normalizeItem('x')).toBeNull();

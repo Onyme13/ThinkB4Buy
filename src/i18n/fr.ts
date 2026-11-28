@@ -93,6 +93,9 @@ export const fr = {
   'item.thinking.text': (when: string, date: string) =>
     `On te reposera la question ${when} (${date}). D’ici là, essaie de ne plus y penser.`,
   'item.giveUpEarly': 'Finalement, je n’en veux plus',
+  'item.flashOver.title': '⚡ Vente flash terminée',
+  'item.flashOver.text': (date: string) =>
+    `L’offre s’est terminée le ${date}, et tu t’en passes très bien. Sans le compte à rebours, en as-tu encore vraiment envie ?`,
   'item.due.title': (days: number) => `Ça fait ${days} jour${s(days)}. Toujours envie ?`,
   'item.decide.skip': '🌱 Je n’en ai plus besoin',
   'item.decide.buy': '🛒 Oui, je l’achète',

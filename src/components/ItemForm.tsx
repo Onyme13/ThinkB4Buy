@@ -15,6 +15,8 @@ export interface ItemFormValues {
   siteName: string;
   reason: string;
   imageUrl?: string;
+  /** Rempli par le scan, pas affiché dans le formulaire. */
+  flashSaleEndsAt?: number;
 }
 
 export function emptyForm(currency: string): ItemFormValues {
@@ -29,6 +31,7 @@ export function formFromItem(item: WishItem, defaultCurrency: string): ItemFormV
     siteName: item.siteName ?? '',
     reason: item.reason ?? '',
     imageUrl: item.imageUrl,
+    flashSaleEndsAt: item.flashSaleEndsAt,
   };
 }
 
@@ -41,6 +44,7 @@ export function itemFieldsFromForm(form: ItemFormValues) {
     siteName: form.siteName.trim() || undefined,
     reason: form.reason.trim() || undefined,
     imageUrl: form.imageUrl,
+    flashSaleEndsAt: form.flashSaleEndsAt,
   };
 }
 

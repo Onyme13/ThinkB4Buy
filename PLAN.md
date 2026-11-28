@@ -109,20 +109,42 @@ Le geste le plus naturel : sur la page produit → **Partager** → **ThinkB4Buy
   - 22 tests ajoutés (97 au total)
 - [ ] **À faire par toi : recompiler le development build** (`npm run build:dev`) : 3 nouveaux modules natifs (écran de démarrage, mode sombre Android, langue). ⚠️ L'ancien build **plantera au démarrage** avec ce code.
 - [ ] À tester sur le téléphone :
-  - [ ] tutoriel au premier lancement
-  - [ ] thème sombre, et passage clair/sombre du système
-  - [ ] changement de langue
-  - [ ] devise par défaut
-  - [ ] icône sur l'écran d'accueil et dans les notifications
-  - [ ] écran de démarrage : à vérifier sur un build **preview** (`npm run build:preview`), car un build de développement ne l'affiche pas fidèlement
+  - [x] tutoriel au premier lancement
+  - [x] thème sombre, et passage clair/sombre du système
+  - [x] changement de langue
+  - [x] devise par défaut
+  - [x] icône sur l'écran d'accueil et dans les notifications
+  - [x] écran de démarrage : à vérifier sur un build **preview** (`npm run build:preview`), car un build de développement ne l'affiche pas fidèlement
+- [x] Correction de bugs :
+  - [x] `unstable_settings.initialRouteName` is deprecated. Use `unstable_settings.anchor` instead. Remplacé par `anchor: 'index'` dans `src/app/_layout.tsx` (même rôle : l'accueil reste sous l'écran ouvert par un partage ou une notification).
+- [x] Compatible avec le site Qoqa.ch
+  - Vérifié sur 4 vraies offres, en français et en allemand. On obtient le nom avec la marque, le prix en CHF, la photo et « QoQa ».
+  - Quand une offre a plusieurs prix (« De 52.90 à 119.– »), l'app prend le **prix de départ**. Corrige-le si tu vises une variante plus chère.
+  - Une offre **terminée** n'affiche plus de prix : seuls le nom et la photo sont repris.
+  - 3 tests ajoutés (100 au total).
+  - [x] Message **« ⚡ Vente flash terminée »** dans la fiche quand l'offre a expiré pendant la réflexion : « L'offre s'est terminée le …, et tu t'en passes très bien. Sans le compte à rebours, en as-tu encore vraiment envie ? »
+    - La date de fin est lue sur la page au moment de l'ajout. Ça ne marche que pour les sites de ventes flash (QoQa pour l'instant), car ailleurs cette date ne veut rien dire.
+    - Les objets déjà ajoutés n'ont pas cette date : seuls les nouveaux ajouts afficheront le message.
+    - 3 tests ajoutés (103 au total).
+    - [ ] **À tester sur le téléphone** : ajouter une offre QoQa du jour, attendre la fin de l'offre puis ouvrir la fiche
+  - [ ] **À tester sur le téléphone** : partager une offre depuis l'app QoQa (pas seulement depuis Chrome) et vérifier que le lien arrive bien
 
 
 ---
 
 ## Étape 5 — Publication sur le Play Store 🟠
 
-- [ ] Choisir le nom définitif et vérifier qu'il est libre sur le Play Store
-- [ ] Créer un compte développeur Google Play (frais unique)
+- [x] Vérifier que le nom est libre (recherche du 25.11.2026)
+  - **Play Store** : aucune app « ThinkB4Buy ». L'identifiant `com.thinkb4buy.app` est libre.
+  - **App Store** (Suisse, France, USA) : aucune app « ThinkB4Buy ».
+  - **Web** : aucun produit de ce nom. Les domaines `thinkb4buy.com`, `.ch` et `.app` semblent libres (aucune entrée DNS, à confirmer chez un registraire).
+  - ⚠️ **Catégorie très concurrencée**, une vingtaine d'apps similaires :
+    - noms proches : « BuySift | Think Before You Buy », « ThinkTwice - Save Money », « Think Twice, Buy Once » (5K+ téléchargements), « HOLD UP: Think Before You Buy » et « DelayBuy: Think Before You Buy » (iOS) ;
+    - même concept : StillWant, 48-Hour Rule, BuyLater, ImpulStop…
+    - « ThinkB4Buy » reste distinct grâce au « B4 ». L'atout à mettre en avant dans la fiche, c'est le **partage depuis le navigateur + scan automatique**, et le **marché suisse** (Galaxus, Digitec, QoQa, CHF, FR/DE).
+  - Pas vérifié : les **marques déposées** → recherche gratuite sur [swissreg.ch](https://www.swissreg.ch) (et EUIPO si publication dans l'UE)
+- [x] **À décider par toi** : garder « ThinkB4Buy » (recommandé) et choisir le titre de la fiche (30 caractères max sur le Play Store), par ex. « ThinkB4Buy – Achats réfléchis » ou « ThinkB4Buy: Stop impulse buys »
+- [x] Créer un compte développeur Google Play (frais unique)
 - [ ] Rédiger une politique de confidentialité (simple : aucune donnée ne quitte le téléphone)
 - [ ] Configurer EAS (`eas.json`) et faire un build de production
 - [ ] Captures d'écran + description de la fiche Play Store
@@ -132,7 +154,7 @@ Le geste le plus naturel : sur la page produit → **Partager** → **ThinkB4Buy
 
 ## Plus tard 💭
 
-- [ ] Option premium achat unique, don unique aide le développement de l'application
+- [ ] Option premium achat unique, don unique aide le développement de l'application. 1chf, 5chf & 20chf
 - [ ] Version iOS (le code est déjà compatible, il faudra un compte Apple Developer)
 
 ---

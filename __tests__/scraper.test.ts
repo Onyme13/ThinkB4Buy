@@ -195,6 +195,7 @@ describe('marché suisse', () => {
       ['https://www.manor.ch/fr/p/10004216382', 'Manor'],
       ['https://m.ricardo.ch/de/a/x-1/', 'Ricardo'],
       ['https://www.brack.ch/x', 'Brack'],
+      ['https://www.qoqa.ch/fr/offers/98905', 'QoQa'],
       ['https://shop.example.com/x', 'shop.example.com'],
     ])('%s → %s', (url, name) => {
       expect(shopName(url)).toBe(name);
@@ -265,6 +266,41 @@ describe('marché suisse', () => {
         currency: 'CHF',
         imageUrl: 'https://i8.amplience.net/i/manor/10004216382_01',
         siteName: 'Manor',
+      });
+    });
+
+    it('QoQa : offre en cours, prix « dès » de la fourchette (AggregateOffer)', async () => {
+      serve(fixture('qoqa-offer.html'));
+      await expect(fetchProductInfo('https://www.qoqa.ch/fr/offers/98905')).resolves.toEqual({
+        title: 'Dreamland Coussins et couvertures chauffants',
+        price: 52.9,
+        currency: 'CHF',
+        imageUrl: 'https://public-storage.qoqa.ch/05nzahpce4vmulp27td6v8ey8bdg',
+        siteName: 'QoQa',
+        flashSaleEndsAt: Date.parse('2026-11-25T12:15:00+01:00'),
+      });
+    });
+
+    it('QoQa : date de fin de la vente flash (priceValidUntil)', async () => {
+      serve(fixture('qoqa-offer.html'));
+      const info = await fetchProductInfo('https://www.qoqa.ch/fr/offers/98905');
+      expect(info.flashSaleEndsAt).toBe(Date.parse('2026-11-25T12:15:00+01:00'));
+    });
+
+    it('pas de date de fin hors des sites de ventes flash, même avec priceValidUntil', async () => {
+      serve(fixture('qoqa-offer.html'));
+      const info = await fetchProductInfo('https://www.galaxus.ch/fr/s2/product/x-1');
+      expect(info.flashSaleEndsAt).toBeUndefined();
+    });
+
+    it('QoQa : offre terminée, plus de prix mais la photo de couverture est retrouvée', async () => {
+      serve(fixture('qoqa-ended.html'));
+      await expect(fetchProductInfo('https://www.qoqa.ch/fr/offers/90000')).resolves.toEqual({
+        title: 'Ravensburger CreArt Magical Light',
+        price: undefined,
+        currency: undefined,
+        imageUrl: 'https://public-storage.qoqa.ch/7u1gg9dmk4ojdnpubye2210jswqb',
+        siteName: 'QoQa',
       });
     });
 

@@ -7,7 +7,10 @@ import type { WishItem } from '../types';
 export type NewItem = Omit<WishItem, 'id' | 'createdAt' | 'status' | 'snoozeCount' | 'notificationId'>;
 /** Champs modifiables après l'ajout. */
 export type ItemChanges = Partial<
-  Pick<WishItem, 'url' | 'title' | 'price' | 'currency' | 'imageUrl' | 'siteName' | 'reason' | 'remindAt'>
+  Pick<
+    WishItem,
+    'url' | 'title' | 'price' | 'currency' | 'imageUrl' | 'siteName' | 'reason' | 'remindAt' | 'flashSaleEndsAt'
+  >
 >;
 
 interface ItemsContextValue {

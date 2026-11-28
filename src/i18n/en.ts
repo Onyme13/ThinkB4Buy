@@ -90,6 +90,9 @@ export const en: Messages = {
   'item.thinking.text': (when, date) =>
     `We’ll ask you again ${when} (${date}). Until then, try not to think about it.`,
   'item.giveUpEarly': 'Actually, I don’t want it anymore',
+  'item.flashOver.title': '⚡ Flash sale over',
+  'item.flashOver.text': (date) =>
+    `The deal ended on ${date}, and you’re doing just fine without it. Without the countdown, do you really still want it?`,
   'item.due.title': (days) => `It’s been ${days} day${s(days)}. Still want it?`,
   'item.decide.skip': '🌱 I don’t need it anymore',
   'item.decide.buy': '🛒 Yes, I’ll buy it',

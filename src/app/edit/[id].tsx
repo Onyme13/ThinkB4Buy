@@ -75,6 +75,8 @@ function EditForm({ item }: { item: WishItem }) {
       await updateItem(item.id, {
         ...itemFieldsFromForm(form),
         url: link.trim(),
+        // Un autre lien n'est plus la même vente flash : on oublie sa date de fin.
+        ...(link.trim() !== item.url ? { flashSaleEndsAt: undefined } : {}),
         ...(waiting ? { remindAt: remindAtFor(delay, item, Date.now()) } : {}),
       });
       goBack();

@@ -40,6 +40,7 @@ const KNOWN_SHOPS: Record<string, string> = {
   'globus.ch': 'Globus',
   'ochsnersport.ch': 'Ochsner Sport',
   'sportxx.ch': 'SportX',
+  'qoqa.ch': 'QoQa',
   'zalando.ch': 'Zalando',
   'decathlon.ch': 'Decathlon',
   'ikea.com': 'IKEA',
@@ -47,6 +48,14 @@ const KNOWN_SHOPS: Record<string, string> = {
   'amazon.fr': 'Amazon',
   'aliexpress.com': 'AliExpress',
 };
+
+/** Sites de ventes flash : l'offre ne dure qu'un ou deux jours. */
+const FLASH_SALE_SITES = ['qoqa.ch'];
+
+export function isFlashSaleSite(url: string): boolean {
+  const host = hostnameOf(url);
+  return FLASH_SALE_SITES.some((d) => host === d || host.endsWith(`.${d}`));
+}
 
 /** Nom de la boutique : connu, sinon le domaine (ex. "shop.example.com"). */
 export function shopName(url: string): string {
@@ -249,6 +258,26 @@ function infoFromJsonLd(product: Json): ProductInfo {
   return info;
 }
 
+/** Date de fin de l'offre JSON-LD (priceValidUntil), en ms. */
+function offerEndsAt(product: Json): number | undefined {
+  for (const offer of asArray(product.offers as Json | Json[])) {
+    const until = typeof offer.priceValidUntil === 'string' ? Date.parse(offer.priceValidUntil) : NaN;
+    if (Number.isFinite(until)) return until;
+  }
+  return undefined;
+}
+
+/**
+ * Image principale affichée dans la page, quand aucune balise ne la donne.
+ * QoQa : une offre terminée perd og:image et son JSON-LD, mais garde
+ * <img data-testid="offer-cover-image" src="…">.
+ */
+function coverImage(html: string): string | undefined {
+  const tag = html.match(/<img\b[^>]*data-testid=["']offer-cover-image["'][^>]*>/i)?.[0];
+  const src = tag?.match(/\ssrc=["']([^"']+)["']/i)?.[1];
+  return src && !src.startsWith('data:') ? decodeEntities(src) : undefined;
+}
+
 /**
  * Télécharge la page et essaie d'en extraire nom, prix, image et site.
  * Ordre de priorité : JSON-LD schema.org > balises Open Graph / meta > heuristiques.
@@ -284,7 +313,12 @@ export async function fetchProductInfo(url: string): Promise<ProductInfo> {
     metas.get('twitter:title') ??
     (titleTag ? decodeEntities(titleTag) : undefined);
 
-  const rawImage = ld.imageUrl ?? metas.get('og:image') ?? metas.get('og:image:url') ?? metas.get('twitter:image');
+  const rawImage =
+    ld.imageUrl ??
+    metas.get('og:image') ??
+    metas.get('og:image:url') ??
+    metas.get('twitter:image') ??
+    coverImage(html);
 
   let price =
     ld.price ??
@@ -317,5 +351,8 @@ export async function fetchProductInfo(url: string): Promise<ProductInfo> {
     currency: currency?.toUpperCase(),
     imageUrl: rawImage ? absolutize(rawImage, url) : undefined,
     siteName: metas.get('og:site_name') ?? shopName(url),
+    // Seulement pour les ventes flash : ailleurs, priceValidUntil ne veut pas dire que l'objet
+    // disparaît (souvent une date arbitraire en fin d'année).
+    flashSaleEndsAt: product && isFlashSaleSite(url) ? offerEndsAt(product) : undefined,
   };
 }

@@ -28,6 +28,8 @@ export default function ItemScreen() {
   }
 
   const due = item.status === 'waiting' && item.remindAt <= now;
+  // Vente flash (QoQa…) terminée pendant la réflexion : l'urgence est retombée, on le souligne.
+  const flashEnd = item.status === 'waiting' ? item.flashSaleEndsAt : undefined;
   const daysThinking = Math.max(0, Math.floor((now - item.createdAt) / 86_400_000));
 
   const buy = async () => {
@@ -88,6 +90,13 @@ export default function ItemScreen() {
         <View style={styles.reason}>
           <Text style={styles.reasonLabel}>{t('item.reasonLabel')}</Text>
           <Text style={styles.reasonText}>« {item.reason} »</Text>
+        </View>
+      )}
+
+      {flashEnd !== undefined && flashEnd <= now && (
+        <View style={[styles.box, styles.flashBox]}>
+          <Text style={styles.boxTitle}>{t('item.flashOver.title')}</Text>
+          <Text style={styles.boxText}>{t('item.flashOver.text', formatDate(flashEnd))}</Text>
         </View>
       )}
 
@@ -167,6 +176,7 @@ const makeStyles = (c: Colors) =>
       marginTop: 16,
       marginBottom: 8,
     },
+    flashBox: { backgroundColor: c.primarySoft, borderColor: c.primary, marginBottom: 0 },
     boxTitle: { fontSize: 17, fontWeight: '700', color: c.text, marginBottom: 6 },
     boxText: { fontSize: 15, color: c.muted, lineHeight: 21 },
     question: { fontSize: 15, color: c.text, marginTop: 6, lineHeight: 21 },

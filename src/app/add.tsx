@@ -60,10 +60,11 @@ export default function AddScreen() {
         ...(info.currency ? { currency: info.currency } : {}),
         imageUrl: info.imageUrl,
         siteName: info.siteName ?? shopName(url),
+        flashSaleEndsAt: info.flashSaleEndsAt,
       });
       if (!info.title || info.price === undefined) setScanError(t('add.scanPartial'));
     } catch {
-      update({ siteName: shopName(url), ...(titleHint ? { title: titleHint } : {}) });
+      update({ siteName: shopName(url), flashSaleEndsAt: undefined, ...(titleHint ? { title: titleHint } : {}) });
       setScanError(titleHint ? t('add.scanBlockedWithHint') : t('add.scanFailed'));
     } finally {
       setScanning(false);

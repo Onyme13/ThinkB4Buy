@@ -18,6 +18,8 @@ export interface WishItem {
   decidedAt?: number;
   /** Nombre de fois où l'utilisateur a repoussé sa décision. */
   snoozeCount: number;
+  /** Fin de l'offre (ms) quand l'objet vient d'une vente flash (QoQa…). */
+  flashSaleEndsAt?: number;
 }
 
 /** Résultat de l'analyse d'une page produit. Tous les champs sont optionnels. */
@@ -27,4 +29,6 @@ export interface ProductInfo {
   currency?: string;
   imageUrl?: string;
   siteName?: string;
+  /** Fin de l'offre (ms), seulement pour les sites de ventes flash. */
+  flashSaleEndsAt?: number;
 }

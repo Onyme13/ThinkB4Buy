@@ -23,6 +23,8 @@ import type { ItemStatus, WishItem } from '../types';
  *   v2 : ajout puis retrait d'un champ `category` (fonction CO2 abandonnée). Contenu identique
  *        à la v1 ; le numéro 2 est conservé car des téléphones ont déjà des données en v2.
  *        Un champ `category` restant est simplement ignoré par normalizeItem.
+ *        Ajout du champ optionnel `flashSaleEndsAt` sans changer de version : il est facultatif,
+ *        donc les anciennes données restent valides telles quelles.
  */
 export const CURRENT_VERSION = 2;
 
@@ -127,5 +129,6 @@ export function normalizeItem(raw: unknown): WishItem | null {
     status,
     decidedAt: num(r.decidedAt),
     snoozeCount: num(r.snoozeCount) ?? 0,
+    flashSaleEndsAt: num(r.flashSaleEndsAt),
   };
 }

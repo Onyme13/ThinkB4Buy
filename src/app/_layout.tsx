@@ -15,7 +15,7 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 // Garantit que l'accueil est toujours sous l'écran ouvert, même quand l'app démarre
 // directement sur l'ajout (partage) ou sur une fiche (notification) : le bouton retour y ramène.
-export const unstable_settings = { initialRouteName: 'index' };
+export const unstable_settings = { anchor: 'index' };
 
 /**
  * Quand l'utilisateur touche un rappel, on ouvre directement la fiche de l'objet.
